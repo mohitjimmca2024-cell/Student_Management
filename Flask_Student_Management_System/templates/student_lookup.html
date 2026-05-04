@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="mx-auto max-w-2xl">
+    <h2 class="mb-1 text-2xl font-bold text-emerald-900">Student Record Lookup</h2>
+    <p class="mb-5 text-slate-600">Select your class and enter your roll number.</p>
+
+    <form method="post" class="grid gap-4 md:grid-cols-2">
+      <label class="block text-sm font-medium text-slate-700">Class
+        <select class="mt-1 w-full rounded-lg border border-emerald-200 bg-white px-3 py-2 outline-none ring-emerald-300 focus:ring" name="class_name" required>
+          <option value="">Select Class</option>
+          {% for class_option in classes %}
+            <option value="{{ class_option }}" {% if searched_class == class_option %}selected{% endif %}>{{ class_option }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label class="block text-sm font-medium text-slate-700">Roll No
+        <input class="mt-1 w-full rounded-lg border border-emerald-200 px-3 py-2 outline-none ring-emerald-300 focus:ring" type="text" name="roll_no" value="{{ searched_roll }}" placeholder="e.g. 23CS101" required />
+      </label>
+      <button class="rounded-lg bg-emerald-600 px-4 py-2 font-semibold text-white transition hover:bg-emerald-700 md:col-span-2" type="submit">Find Record</button>
+    </form>
+
+    {% if searched_roll and searched_class %}
+      <div class="mt-6 rounded-xl border border-emerald-100 bg-emerald-50/50 p-4">
+        {% if student %}
+          <h3 class="mb-3 text-lg font-semibold text-emerald-900">Result for {{ searched_class }} - {{ searched_roll }}</h3>
+          <div class="grid gap-2 text-sm text-slate-700 md:grid-cols-2">
+            <p><span class="font-semibold">Name:</span> {{ student.name }}</p>
+            <p><span class="font-semibold">Class:</span> {{ student.class_name }}</p>
+            <p><span class="font-semibold">Age:</span> {{ student.age }}</p>
+            <p><span class="font-semibold">Email:</span> {{ student.email or '-' }}</p>
+            <p><span class="font-semibold">Maths:</span> {{ student.maths_marks }}</p>
+            <p><span class="font-semibold">Science:</span> {{ student.science_marks }}</p>
+            <p><span class="font-semibold">English:</span> {{ student.english_marks }}</p>
+          </div>
+        {% else %}
+          <p class="font-medium text-rose-700">No record found for class {{ searched_class }} and roll number {{ searched_roll }}.</p>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    <a class="mt-4 inline-block rounded-lg bg-white px-4 py-2 font-semibold text-emerald-700 ring-1 ring-emerald-300 transition hover:bg-emerald-50" href="{{ url_for('home') }}">Back Home</a>
+  </div>
+{% endblock %}

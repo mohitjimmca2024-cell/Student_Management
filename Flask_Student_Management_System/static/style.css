@@ -1,0 +1,135 @@
+body {
+  margin: 0;
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  background: linear-gradient(135deg, #f7f4ea, #e8f5f2);
+  color: #263238;
+}
+
+.container {
+  max-width: 980px;
+  margin: 30px auto;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+  padding: 24px;
+}
+
+h1, h2, h3 {
+  margin-top: 0;
+}
+
+a, button {
+  border: none;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn {
+  display: inline-block;
+  padding: 10px 14px;
+  border-radius: 8px;
+  color: #fff;
+  background: #00796b;
+  font-weight: 600;
+  margin: 4px 0;
+}
+
+.btn.secondary {
+  background: #546e7a;
+}
+
+.btn.danger {
+  background: #c62828;
+}
+
+.grid {
+  display: grid;
+  gap: 12px;
+}
+
+input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #cfd8dc;
+  border-radius: 8px;
+  box-sizing: border-box;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 14px;
+}
+
+th, td {
+  text-align: left;
+  border-bottom: 1px solid #eceff1;
+  padding: 10px;
+}
+
+.flash {
+  padding: 10px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+
+.flash.success {
+  background: #e8f5e9;
+  color: #1b5e20;
+}
+
+.flash.error {
+  background: #ffebee;
+  color: #b71c1c;
+}
+
+.flash.warning {
+  background: #fff8e1;
+  color: #e65100;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 720px) {
+  .container {
+    margin: 10px;
+    padding: 16px;
+  }
+
+  table,
+  thead,
+  tbody,
+  th,
+  td,
+  tr {
+    display: block;
+  }
+
+  thead {
+    display: none;
+  }
+
+  tr {
+    margin-bottom: 14px;
+    border: 1px solid #eceff1;
+    border-radius: 8px;
+    padding: 8px;
+  }
+
+  td {
+    border-bottom: none;
+    padding: 6px;
+  }
+}

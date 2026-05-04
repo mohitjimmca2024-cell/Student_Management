@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
+    <h2 class="text-2xl font-bold text-emerald-900">Admin Dashboard</h2>
+    <div class="flex flex-wrap gap-2">
+      <a class="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-emerald-700" href="{{ url_for('add_student') }}">Add Student</a>
+      <a class="rounded-lg bg-white px-4 py-2 text-sm font-semibold text-emerald-700 ring-1 ring-emerald-300 transition hover:bg-emerald-50" href="{{ url_for('admin_logout') }}">Logout</a>
+    </div>
+  </div>
+
+  <form method="get" class="mb-5 flex flex-wrap gap-2">
+    <input class="min-w-[260px] flex-1 rounded-lg border border-emerald-200 px-3 py-2 outline-none ring-emerald-300 focus:ring" type="text" name="q" value="{{ query }}" placeholder="Search by roll no, name, class, email" />
+    <button class="rounded-lg bg-emerald-700 px-4 py-2 text-sm font-semibold text-white transition hover:bg-emerald-800" type="submit">Search</button>
+  </form>
+
+  <div class="overflow-x-auto rounded-xl border border-emerald-100">
+    <table class="min-w-full text-sm">
+      <thead class="bg-emerald-50 text-emerald-900">
+        <tr>
+          <th class="px-3 py-2 text-left font-semibold">Roll No</th>
+          <th class="px-3 py-2 text-left font-semibold">Name</th>
+          <th class="px-3 py-2 text-left font-semibold">Class</th>
+          <th class="px-3 py-2 text-left font-semibold">Age</th>
+          <th class="px-3 py-2 text-left font-semibold">Maths</th>
+          <th class="px-3 py-2 text-left font-semibold">Science</th>
+          <th class="px-3 py-2 text-left font-semibold">English</th>
+          <th class="px-3 py-2 text-left font-semibold">Email</th>
+          <th class="px-3 py-2 text-left font-semibold">Actions</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-emerald-100 bg-white">
+        {% for s in students %}
+          <tr class="hover:bg-emerald-50/50">
+            <td class="px-3 py-2 font-medium">{{ s.roll_no }}</td>
+            <td class="px-3 py-2">{{ s.name }}</td>
+            <td class="px-3 py-2">{{ s.class_name }}</td>
+            <td class="px-3 py-2">{{ s.age }}</td>
+            <td class="px-3 py-2">{{ s.maths_marks }}</td>
+            <td class="px-3 py-2">{{ s.science_marks }}</td>
+            <td class="px-3 py-2">{{ s.english_marks }}</td>
+            <td class="px-3 py-2">{{ s.email or '-' }}</td>
+            <td class="px-3 py-2">
+              <div class="flex flex-wrap gap-2">
+                <a class="rounded-lg bg-emerald-100 px-3 py-1.5 font-semibold text-emerald-800 transition hover:bg-emerald-200" href="{{ url_for('edit_student', student_id=s.id) }}">Edit</a>
+                <form method="post" action="{{ url_for('delete_student', student_id=s.id) }}" onsubmit="return confirm('Delete this student?');">
+                  <button class="rounded-lg bg-rose-600 px-3 py-1.5 font-semibold text-white transition hover:bg-rose-700" type="submit">Delete</button>
+                </form>
+              </div>
+            </td>
+          </tr>
+        {% else %}
+          <tr>
+            <td class="px-3 py-6 text-center text-slate-500" colspan="9">No student records found.</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endblock %}

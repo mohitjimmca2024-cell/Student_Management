@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="mx-auto max-w-2xl">
+    <h2 class="mb-4 text-2xl font-bold text-emerald-900">{{ mode }} Student</h2>
+
+    <form method="post" class="grid gap-4 md:grid-cols-2">
+      <label class="block text-sm font-medium text-slate-700">Roll No
+        <input class="mt-1 w-full rounded-lg border border-emerald-200 px-3 py-2 outline-none ring-emerald-300 focus:ring" type="text" name="roll_no" value="{{ student.get('roll_no', '') }}" required />
+      </label>
+      <label class="block text-sm font-medium text-slate-700">Name
+        <input class="mt-1 w-full rounded-lg border border-emerald-200 px-3 py-2 outline-none ring-emerald-300 focus:ring" type="text" name="name" value="{{ student.get('name', '') }}" required />
+      </label>
+      <label class="block text-sm font-medium text-slate-700">Class
+        <select class="mt-1 w-full rounded-lg border border-emerald-200 bg-white px-3 py-2 outline-none ring-emerald-300 focus:ring" name="class_name" required>
+          <option value="">Select Class</option>
+          {% for class_option in classes %}
+            <option value="{{ class_option }}" {% if student.get('class_name', '') == class_option %}selected{% endif %}>{{ class_option }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label class="block text-sm font-medium text-slate-700">Age
+        <input class="mt-1 w-full rounded-lg border border-emerald-200 px-3 py-2 outline-none ring-emerald-300 focus:ring" type="number" min="1" name="age" value="{{ student.get('age', '') }}" required />
+      </label>
+      <label class="block text-sm font-medium text-slate-700">Maths Marks
+        <input class="mt-1 w-full rounded-lg border border-emerald-200 px-3 py-2 outline-none ring-emerald-300 focus:ring" type="number" min="0" max="100" name="maths_marks" value="{{ student.get('maths_marks', '') }}" required />
+      </label>
+      <label class="block text-sm font-medium text-slate-700">Science Marks
+        <input class="mt-1 w-full rounded-lg border border-emerald-200 px-3 py-2 outline-none ring-emerald-300 focus:ring" type="number" min="0" max="100" name="science_marks" value="{{ student.get('science_marks', '') }}" required />
+      </label>
+      <label class="block text-sm font-medium text-slate-700">English Marks
+        <input class="mt-1 w-full rounded-lg border border-emerald-200 px-3 py-2 outline-none ring-emerald-300 focus:ring" type="number" min="0" max="100" name="english_marks" value="{{ student.get('english_marks', '') }}" required />
+      </label>
+      <label class="block text-sm font-medium text-slate-700 md:col-span-2">Email
+        <input class="mt-1 w-full rounded-lg border border-emerald-200 px-3 py-2 outline-none ring-emerald-300 focus:ring" type="email" name="email" value="{{ student.get('email', '') }}" />
+      </label>
+
+      <div class="mt-2 flex flex-wrap gap-2 md:col-span-2">
+        <button class="rounded-lg bg-emerald-600 px-4 py-2 font-semibold text-white transition hover:bg-emerald-700" type="submit">{{ mode }} Record</button>
+        <a class="rounded-lg bg-white px-4 py-2 font-semibold text-emerald-700 ring-1 ring-emerald-300 transition hover:bg-emerald-50" href="{{ url_for('admin_dashboard') }}">Back to Dashboard</a>
+      </div>
+    </form>
+    </div>
+{% endblock %}
